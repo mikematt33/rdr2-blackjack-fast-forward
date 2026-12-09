@@ -1,4 +1,4 @@
-name: Publish install ZIP to GitHub Releases
+name: Publish release ZIP to GitHub Releases
 
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
           call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\VsDevCmd.bat" -no_logo -arch=x64 -host_arch=x64 || exit /b 1
           call source\build.cmd
 
-      - name: Create install ZIP
+      - name: Create release ZIP
         id: package
         shell: pwsh
         run: |
@@ -33,7 +33,7 @@ jobs:
             throw 'Expected the first line of INSTALL.txt to contain the mod name and vMAJOR.MINOR.PATCH.'
           }
           $tag = "v$($Matches[1])"
-          $zip = "BlackjackFastForward-$tag-install.zip"
+          $zip = "BlackjackFastForward-$tag.zip"
           Compress-Archive -LiteralPath 'source\build\BlackjackFastForward.asi', 'BlackjackFastForward.ini', 'INSTALL.txt', 'LICENSE' -DestinationPath $zip
           "filename=$zip" >> $env:GITHUB_OUTPUT
           "tag=$tag" >> $env:GITHUB_OUTPUT

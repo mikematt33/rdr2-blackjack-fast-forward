@@ -32,7 +32,7 @@ It's built mainly for grinding **Gambler Challenge 8** (win three hands of black
 
 1. Open your game folder, the one that contains `RDR2.exe`. On Steam, right-click the game in your library and choose **Manage** > **Browse local files**.
 2. If you don't have them yet, copy `ScriptHookRDR2.dll` (V2) and `dinput8.dll` (the ASI loader) into the game folder.
-3. Download `BlackjackFastForward-v0.4.0-install.zip` from the [Releases page](https://github.com/mikematt33/rdr2-blackjack-fast-forward/releases).
+3. Download `BlackjackFastForward-v0.4.0.zip` from the [Releases page](https://github.com/mikematt33/rdr2-blackjack-fast-forward/releases).
 4. Copy `BlackjackFastForward.asi` and `BlackjackFastForward.ini` from the ZIP into the game folder. Keep the `.ini` in the same folder as the `.asi`.
 5. Start Story Mode and sit down at a blackjack table. A small **F10 Blackjack** hint appears in the top-left corner of the screen.
 
@@ -240,11 +240,11 @@ It doesn't cover the pause menu, window focus, or the real game's data locations
 
 `source\build` and `tests\out` contain build output and shouldn't be committed.
 
-### Publish the install ZIP
+### Publish the release ZIP
 
-Every push to `main`, including a pull request merge, triggers the [release workflow](.github/workflows/publish-release.yml). It builds the pushed commit and attaches the install ZIP to the matching GitHub Release. It reads the version from the first line of `INSTALL.txt`: for `Blackjack Fast Forward v0.4.0`, it uploads `BlackjackFastForward-v0.4.0-install.zip` to release `v0.4.0`.
+Every push to `main`, including a pull request merge, triggers the [release workflow](.github/workflows/publish-release.yml). It builds the pushed commit and attaches the release ZIP to the matching GitHub Release. It reads the version from the first line of `INSTALL.txt`: for `Blackjack Fast Forward v0.4.0`, it uploads `BlackjackFastForward-v0.4.0.zip` to release `v0.4.0`.
 
-If the release doesn't exist, the workflow creates it. A later push with the same version replaces only the install ZIP; the tag, release notes, and other assets stay in place. This requires mutable releases and uses GitHub's built-in token.
+If the release doesn't exist, the workflow creates it. A later push with the same version replaces only the release ZIP; the tag, release notes, and other assets stay in place. This requires mutable releases and uses GitHub's built-in token.
 
 ### Project layout
 
