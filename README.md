@@ -242,9 +242,9 @@ It doesn't cover the pause menu, window focus, or the real game's data locations
 
 ### Publish the install ZIP
 
-After a pull request merges into `main`, the [release workflow](.github/workflows/publish-release.yml) builds the merged commit and attaches the install ZIP to the matching GitHub Release. It reads the version from the first line of `INSTALL.txt`: for `Blackjack Fast Forward v0.4.0`, it uploads `BlackjackFastForward-v0.4.0-install.zip` to release `v0.4.0`.
+Every push to `main`, including a pull request merge, triggers the [release workflow](.github/workflows/publish-release.yml). It builds the pushed commit and attaches the install ZIP to the matching GitHub Release. It reads the version from the first line of `INSTALL.txt`: for `Blackjack Fast Forward v0.4.0`, it uploads `BlackjackFastForward-v0.4.0-install.zip` to release `v0.4.0`.
 
-If the release doesn't exist, the workflow creates it. A later merge with the same version replaces only the install ZIP; the tag, release notes, and other assets stay in place. This requires mutable releases and uses GitHub's built-in token. Direct pushes and PRs closed without merging don't publish.
+If the release doesn't exist, the workflow creates it. A later push with the same version replaces only the install ZIP; the tag, release notes, and other assets stay in place. This requires mutable releases and uses GitHub's built-in token.
 
 ### Project layout
 
