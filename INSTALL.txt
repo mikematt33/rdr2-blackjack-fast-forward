@@ -1,0 +1,99 @@
+Blackjack Fast Forward v0.4.0
+=============================
+
+Cuts the waiting at Red Dead Redemption 2 Story Mode blackjack tables.
+It speeds up the dealer's animations and NPC players' betting countdowns
+while you wait, then returns to normal speed when it's your turn.
+Made for grinding Gambler Challenge 8.
+
+Your own decisions are never sped up. Cards, bets, and payouts aren't changed.
+
+
+REQUIREMENTS
+------------
+- Red Dead Redemption 2 for PC, game version 1.0.1491.50, Story Mode.
+  To check: right-click RDR2.exe > Properties > Details > File version.
+- ScriptHookRDR2 V2:
+  https://www.nexusmods.com/reddeadredemption2/mods/1472
+  The original ScriptHookRDR2 (V1) won't work.
+- An ASI loader (dinput8.dll). Use the "Mod loader" file from the
+  ScriptHookRDR2 V2 page, or the 64-bit Ultimate ASI Loader.
+
+Tested on Steam with game version 1.0.1491.50.
+
+AI-GENERATED CODE
+-----------------
+The mod's source code was generated with OpenAI Codex.
+
+
+INSTALL
+-------
+1. Open your game folder (the folder that contains RDR2.exe).
+   Steam: right-click the game > Manage > Browse local files.
+2. If you don't have them yet, copy ScriptHookRDR2.dll (V2) and
+   dinput8.dll (the ASI loader) into the game folder.
+3. Copy BlackjackFastForward.asi and BlackjackFastForward.ini from this
+   ZIP into the same folder.
+4. Start Story Mode and sit down at a blackjack table. A small
+   "F10 Blackjack" hint appears in the top-left corner.
+
+
+CONTROLS (while seated at a blackjack table)
+--------------------------------------------
+  F9    Auto-skip on/off. Fast-forwards every wait automatically.
+        This is the easiest option for Gambler 8.
+  Tab   Skip once. Fast-forwards until your next choice.
+        Press Tab again to cancel.
+  F8    Speed boost on/off. A gentler speed-up (2.0x by default).
+  F10   Open or close the Blackjack menu.
+
+In the menu: Up/Down chooses a row, Left/Right changes it,
+and [ and ] change the Playback speed.
+
+Speed boost and Auto-skip start off every time you launch the game.
+The game returns to normal speed while the pause menu is open or the
+game window isn't in focus.
+
+
+SETTINGS
+--------
+Edit BlackjackFastForward.ini, then restart the game.
+
+  Enabled=1        Set to 0 to turn the mod off.
+  Speed=2.0        Starting Speed boost speed, from 1.0 to 4.0.
+  SkipSpeed=8.0    Skip and Auto-skip speed, from 4.0 to 10.0.
+  SpeedKey=119     F8
+  AutoSkipKey=120  F9
+  MenuKey=121      F10
+  SkipKey=9        Tab
+
+Keys are decimal Windows virtual-key codes.
+Put comments on their own line. A comment after a value
+(for example "Speed=3.0 ; faster") makes the mod ignore that value.
+
+
+UNINSTALL
+---------
+Delete BlackjackFastForward.asi, BlackjackFastForward.ini, and
+BlackjackFastForward.log from the game folder.
+
+
+TROUBLESHOOTING
+---------------
+The mod writes BlackjackFastForward.log in the game folder once Story Mode
+has loaded. The log is replaced every time you start the game.
+
+  No log file
+      The ASI loader, ScriptHookRDR2.dll, or BlackjackFastForward.asi
+      is missing from the folder with RDR2.exe.
+  "Stopped: this build supports RDR2 1.0.1491.50."
+      Your game version is different. The mod only works on 1.0.1491.50.
+  "Stopped: ScriptHookRDR2 V2 is required (getStaticPtr missing)."
+      Replace ScriptHookRDR2.dll with ScriptHookRDR2 V2.
+  "Disabled in the INI."
+      Set Enabled=1 in BlackjackFastForward.ini.
+  "Online session detected. Fast-forward stopped for this session."
+      Restart the game and go straight to Story Mode.
+
+Help, source code, and bug reports:
+https://github.com/mikematt33/rdr2-blackjack-fast-forward
